@@ -30,9 +30,7 @@ if [[ "x${compose_plugin}" = "xfalse" ]]; then
 fi
 
 COMPOSE_YAML="compose.yaml"
-if [[ ! -f ${COMPOSE_YAML} ]]; then
-    wget https://waf-ce.chaitin.cn/release/latest/compose.yaml --no-check-certificate -O ${COMPOSE_YAML}
-fi
+wget https://waf-ce.chaitin.cn/release/latest/compose.yaml --no-check-certificate -O ${COMPOSE_YAML}
 
 ENV_FILE=".env"
 if [[ ! -f ${ENV_FILE} ]]; then
