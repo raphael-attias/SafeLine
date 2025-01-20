@@ -1,7 +1,7 @@
 package = "kong-safeline"
 version = "1.0.3-1"
 source = {
-   url = "git://github.com/chaitin/SafeLine.git",
+   url = "file://kong-safeline-1.0.3.tar.gz",
 }
 build = {
   type = "script",
