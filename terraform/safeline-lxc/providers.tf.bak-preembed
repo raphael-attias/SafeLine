@@ -1,0 +1,14 @@
+# providers.tf — self-contained pour un usage standalone (ÉTAPE 6).
+# Quand le module est EMBARQUÉ dans la stack pharos (ÉTAPE 5), ce bloc peut être
+# supprimé : le provider "proxmox" du module parent est alors réutilisé
+# (inheritance par défaut du même source). Les 2 variables ci-dessous restent
+# alors inoffensives (ignorées car le parent configure le provider).
+#
+# Secret : le token complet est chargé via TF_PROXMOX_API_TOKEN (jamais en clair).
+# Format token Proxmox : user@realm!token_id=token_secret
+#   ex : pharos-iac@pve!provisioning=<secret-uuid>
+provider "proxmox" {
+  endpoint  = var.proxmox_api_url
+  api_token = var.proxmox_api_token
+  insecure  = true   # le PVE pharos sert l'API en https auto-signé
+}

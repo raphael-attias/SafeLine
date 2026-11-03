@@ -1,0 +1,29 @@
+debug: false
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+robot:
+  threshold: 0.7
+  calculators:
+    range: 1
+    sampling: 1
+    smoothness: 1
+    acceleration: 1
+    dpi: 1
+
+jwt:
+  secret_key: |-
+    -----BEGIN EC PRIVATE KEY-----
+    MHcCAQEEIObzm/VJcMtsEbmajs/cpjtfJKQtfbcmAuRCMcrJZo4CoAoGCCqGSM49
+    AwEHoUQDQgAEx/fiwCrR+OwV1p+m1ZfS2JXBLvtG1tqx+/TwQ0Q3UTtcB5/9htRf
+    +apYZGBj/2CF7eRAaabxMtz1lhvLVAt3Fw==
+    -----END EC PRIVATE KEY-----
+  public_key: |-
+    -----BEGIN PUBLIC KEY-----
+    MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEx/fiwCrR+OwV1p+m1ZfS2JXBLvtG
+    1tqx+/TwQ0Q3UTtcB5/9htRf+apYZGBj/2CF7eRAaabxMtz1lhvLVAt3Fw==
+    -----END PUBLIC KEY-----
+  algorithm: "ES256"
+  expire_seconds: 30

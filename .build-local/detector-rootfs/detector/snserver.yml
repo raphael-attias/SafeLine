@@ -1,0 +1,17 @@
+fusion_sofile: /detector/config/libfusion2.so
+ip_location_db: /detector/GeoLite2-City.mmdb
+bind_addr: unix:///resources/detector/snserver.sock
+# bind_addr: 0.0.0.0
+# listen_port: 8000
+health_check_addr: 0.0.0.0
+health_check_port: 8001
+mgt_server_addr: ""
+# log: file:///logs/detector/snserver.log
+log: stdout
+log_level: warning
+daemon: false
+heartbeat_interval: 5000
+max_queue_size: 16384
+rlimit_nofile: 65536
+web_log_interval: 400
+web_log: http://safeline-luigi/api/log/envelop

@@ -1,0 +1,127 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # proxmox_virtual_environment_container.safeline will be created
+  + resource "proxmox_virtual_environment_container" "safeline" {
+      + description    = <<-EOT
+            SafeLine WAF local-pure (100% local, zéro WAN Chaitin au runtime) — module terraform/safeline-lxc. Branch safeline-local-pure.
+        EOT
+      + id             = (known after apply)
+      + node_name      = "pygargues"
+      + protection     = false
+      + start_on_boot  = true
+      + started        = true
+      + tags           = [
+          + "waf",
+          + "safeline",
+          + "local-pure",
+          + "dynamic-backup",
+        ]
+      + template       = false
+      + timeout_clone  = 1800
+      + timeout_create = 1800
+      + timeout_delete = 60
+      + timeout_start  = 300
+      + timeout_update = 1800
+      + unprivileged   = true
+      + vm_id          = 136
+
+      + clone {
+          + datastore_id = "RAID6S"
+          + node_name    = "pygargues"
+          + vm_id        = 135
+        }
+
+      + cpu {
+          + architecture = "amd64"
+          + cores        = 4
+          + units        = 1024
+        }
+
+      + disk {
+          + datastore_id = "RAID6S"
+          + size         = 20
+        }
+
+      + features {
+          + fuse    = true
+          + keyctl  = true
+          + nesting = true
+        }
+
+      + initialization {
+          + hostname = "safeline"
+
+          + user_account {
+              + keys = [
+                  + "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3E4WS0K5OK8k6whCj/z1OIkjy0etguB2gFBt3sWczc hermes-adminsys-secu-172.16.0.2-rapatt",
+                ]
+            }
+        }
+
+      + memory {
+          + dedicated = 4096
+          + swap      = 2048
+        }
+
+      + network_interface {
+          + bridge     = "vmbr0"
+          + enabled    = true
+          + firewall   = true
+          + mtu        = 0
+          + name       = "eth0"
+          + rate_limit = 0
+          + vlan_id    = 0
+        }
+
+      + startup {
+          + down_delay = 30
+          + order      = 10
+          + up_delay   = 60
+        }
+    }
+
+  # random_password.lxc_root will be created
+  + resource "random_password" "lxc_root" {
+      + bcrypt_hash = (sensitive value)
+      + id          = (known after apply)
+      + length      = 24
+      + lower       = true
+      + min_lower   = 0
+      + min_numeric = 0
+      + min_special = 0
+      + min_upper   = 0
+      + number      = true
+      + numeric     = true
+      + result      = (sensitive value)
+      + special     = true
+      + upper       = true
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + lxc_hostname      = "safeline"
+  + lxc_node          = "pygargues"
+  + lxc_root_password = (sensitive value)
+  + lxc_vmid          = (known after apply)
+random_password.lxc_root: Creating...
+proxmox_virtual_environment_container.safeline: Creating...
+random_password.lxc_root: Creation complete after 0s [id=none]
+proxmox_virtual_environment_container.safeline: Still creating... [00m10s elapsed]
+proxmox_virtual_environment_container.safeline: Still creating... [00m20s elapsed]
+proxmox_virtual_environment_container.safeline: Still creating... [00m30s elapsed]
+proxmox_virtual_environment_container.safeline: Still creating... [00m40s elapsed]
+proxmox_virtual_environment_container.safeline: Still creating... [00m50s elapsed]
+proxmox_virtual_environment_container.safeline: Still creating... [01m00s elapsed]
+
+Error: error updating container: received an HTTP 400 response - Reason: Parameter verification failed. (ssh-public-keys: property is not defined in schema and the schema does not allow additional properties)
+
+  with proxmox_virtual_environment_container.safeline,
+  on main.tf line 30, in resource "proxmox_virtual_environment_container" "safeline":
+  30: resource "proxmox_virtual_environment_container" "safeline" {
+

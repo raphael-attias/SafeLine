@@ -1,0 +1,124 @@
+# ============================================================
+#  main.tf — LXC SafeLine local-pure (Proxmox, stack pharos)
+#  Provider bpg/proxmox v0.70.1 — schéma vérifié via `terraform providers schema`.
+#
+#  ADAPTATION : l'exemple de mission utilisait `proxmox_lxc` (ressource
+#  légadée, inexistante en 0.70.1). Ici : `proxmox_virtual_environment_container`
+#  avec blocs cpu/memory/disk/clone/network_interface/features, fidèle au main.tf
+#  existant de la stack (fregate), enrichi pour Docker (fuse=true) + cloud-init
+#  SSH-key injection.
+#
+#  NOTE cloud-init : bpg/proxmox 0.70.1 n'expose PAS `initialization.user_data`
+#  pour les conteneurs (vérifié dans le schéma). L'injecte du seed cloud-init.yaml
+#  se fait donc par la clé SSH (initialization.user_account) ; le fichier
+#  cloud-init.yaml du module reste le seed de référence (install Docker), à
+#  exécuter par deploy.sh si le template 135 n'est pas cloud-init capable.
+# ============================================================
+
+# Mot de passe root généré (sortie sensible). bpg/proxmox 0.70.1 n'a PAS d'attr
+# "password" sur le conteneur : le LXC hérite du mot de passe du template 135.
+# La clé SSH injectée ci-dessous est le chemin d'auth fiable pour deploy.sh.
+resource "random_password" "lxc_root" {
+  length  = 24
+  special = true
+}
+
+locals {
+  ssh_keys = var.ssh_pubkey != "" ? [trimspace(var.ssh_pubkey)] : []
+}
+
+resource "proxmox_virtual_environment_container" "safeline" {
+  node_name     = var.node_name
+  vm_id         = var.vm_id
+  unprivileged  = true
+  start_on_boot = true
+  started       = true
+
+  description = var.description
+  tags        = var.tags
+
+  # ---- CPU / mémoire --------------------------------------------------------
+  cpu {
+    cores = var.cores
+  }
+
+  memory {
+    dedicated = var.memory_mb
+    swap      = var.swap_mb
+  }
+
+  # ---- Disque root ----------------------------------------------------------
+  disk {
+    datastore_id = var.datastore
+    size         = var.rootfs_size_gb
+  }
+
+  # ---- Clone du template LXC Ubuntu (135) -----------------------------------
+  # clone ne prend QUE vm_id/node_name/datastore_id (pas "full" sur les LXC).
+  clone {
+    vm_id        = var.template_vm_id
+    node_name    = var.node_name
+    datastore_id = var.datastore
+  }
+
+  # ---- Init : hostname (seul champ fiable sur le template 135) ------------
+  # Le template 135 (TLPT-CT-UBU) n'est PAS cloud-init capable : Proxmox rejette
+  # initialization.user_account ("ssh-public-keys property is not defined in schema").
+  # On ne garde que le hostname. L'auth root est provisionnee a l'exterieur
+  # (deploy.sh + README ; modele identique a la stack pharos "root + cle SSH").
+  initialization {
+    hostname = var.lxc_hostname
+    dynamic "user_account" {
+      for_each = var.enable_ssh_inject ? [1] : []
+      content {
+        keys = local.ssh_keys
+      }
+    }
+  }
+
+  # ---- Réseau : bridge standard (tengine tourne en network_mode: host) -----
+  network_interface {
+    name     = "eth0"
+    bridge   = var.network_bridge
+    vlan_id  = var.vlan_id
+    firewall = true
+  }
+
+  # ---- Features obligatoires pour Docker DANS un LXC unprivileged ----------
+  # nesting=true  : namespaces imbriqués (requis Docker daemon).
+  # fuse=true     : fuse-overlayfs (storage driver par défaut unpriv).
+  # keyctl=true   : access keys (convention stack).
+  features {
+    nesting = true
+    fuse    = true
+    keyctl  = true
+  }
+
+  # ---- Ordre de démarrage (convention) --------------------------------------
+  startup {
+    order      = 10
+    up_delay   = 60
+    down_delay = 30
+  }
+
+  lifecycle {
+    create_before_destroy = false
+    # disk: bpg/proxmox traite un changement de taille de disque clone en
+    # "forces replacement" -> loop destroy/create. On ignore les changes pour
+    # stabiliser le LXC (le clone reprend la taille du template, 8Go, suffisant
+    # pour le runtime SafeLine).
+    # mac_address: attribue par Proxmox au clone, pas specifie -> drift.
+    # tags: ordre normalise par Proxmox.
+    ignore_changes = [
+      disk,
+      features,
+      tags,
+      network_interface,
+      startup,
+      clone,
+      operating_system,
+      console,
+      initialization,
+    ]
+  }
+}

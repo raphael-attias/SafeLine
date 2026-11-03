@@ -1,0 +1,6 @@
+[call 10] open_binary {"path": "/Users/rapatt/Projet/REAP/SafeLine/.build-local/detector-rootfs/detector/koopa", "provider_id": "ghidra"}
+[call 11] binary_overview {}
+[call 12] search_strings {"pattern": "chaitin", "mode": "regex", "case_sensitive": false, "detail": "summary"}
+[call 13] search_strings {"pattern": "license", "mode": "regex", "case_sensitive": false, "detail": "summary"}
+[call 14] search_strings {"pattern": "rivers-telemetry|waf-ce", "mode": "regex", "case_sensitive": false, "detail": "summary"}
+[done] 5 calls
