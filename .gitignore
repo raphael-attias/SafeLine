@@ -8,3 +8,9 @@ compose.yml
 __pycache__
 .cursor
 .vscode
+# Artefacts build local-pure (non versionnés, >=30MB) + secrets
+.build-local/runtime/
+.build-local/detector-rootfs/
+.build-local/strings-audit/
+.build-local/piraph-prod-db.dump
+.build-local/piraph-prod-tokens.env
