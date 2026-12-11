@@ -1,0 +1,564 @@
+common.required
+common.submit success
+common.save
+event.picker.ok
+event.start at
+event.end at
+common.edit success
+common.submit
+common.remove
+login.tips
+common.save success
+log.fuzzy
+common.cancel
+attack.type.
+site.syncing operations disabled
+site.untitled
+common.remove success
+common.close
+login.username
+common.confirm
+common.edit
+common.double verify close
+common.disable success
+common.enable success
+site.must be a number
+log.action
+common.detail
+common.submit failed
+common.add success
+log.query.url
+common.port
+site.match all
+common.update success
+event.attack ip
+log.query.host
+log.query.port
+log.action.pass
+log.action.denied
+common.double verify
+common.double verify open
+common.download
+event.few minutes
+ipgroup.updated at
+rule.rule id
+common.warning
+log.attack.ja4
+log.source ip
+log.time
+common.user add
+event.on processing
+rule.pattern.content
+rule.name
+common.enable
+common.disable
+rule.disabled
+rule.column.type
+common.table empty
+site.must be a integer
+rule.error.not ip
+cert.domain name
+ipgroup.name
+log.event id
+log.action.all
+log.more
+login.email
+enterprise.phone
+common.title
+event.attack duration
+login.login
+edition.apply failed
+log.add to ip group
+common.update
+site.mode.defense mode
+site.mode.dry run mode
+site.mode.offline mode
+site.asset.operate
+site.health check interval invalid
+site.upstream placeholder
+ipgroup.add
+cert.select cert
+cert.expired
+log.attack.type
+common.enable failed
+common.config
+login.reset pwd
+common.user totp reset tips
+ipgroup.sure to remove
+common.user edit
+rule.pattern.target
+rule.pattern.
+rule.pattern.operator
+rule.and
+common.title1
+enterprise.title
+edition.apply
+edition.authorize code
+edition.apply success
+edition.konow more
+log.ip group
+login.password
+login.login btn
+rule.disable rule
+rule.enable rule
+rule.enabled
+site.mode.defense desc
+site.mode.dry run desc
+site.mode.offline desc
+auth.enable.condition
+auth.skip.condition
+site.asset.path
+site.asset.content type
+site.mode.domain name
+site.add
+site.add listener port
+site.upstream
+site.role
+site.add upstream
+site.config load balancing
+site.group
+auth.app.config domain placeholder
+cert.private key.placeholder
+common.bounded
+common.unbounded
+auth.over license limit
+auth.app.count
+site.remove all
+ipgroup.edit
+ipgroup.reference placeholder2
+ipgroup.reference is empty
+ipgroup.reference
+ipgroup.reference placeholder
+ipgroup.not valid ip
+ipgroup.line
+ipgroup.ip field
+ipgroup.ip field placeholder
+ipgroup.comment column
+ipgroup.inner community
+ipgroup.inner pro
+cert.add
+cert.file selected
+attack.type.62
+common.config test
+event.few hours
+log.auto refresh off
+log.auto refresh
+log.action.denied count
+log.action.inspect count
+event.attack start at
+common.feedback false alarm
+log.action.inspect
+log.detail
+log.refresh
+dashboard.realtime qps
+dashboard.upstream status
+dashboard.waf status
+site.loading sites
+rule.rule name
+site.reqs day
+site.blocks day
+site.group name
+site.over license limit
+edition.expired.day
+common.remove fail
+common.unbind
+cas.url
+login.locked
+login.unlock
+login.unlock tips
+common.user pwd min length
+common.user totp tips
+common.mapping id must be unique
+login.bind otp
+login.use
+login.tencent
+login.microsoft
+login.totp apps
+login.qrcode
+login.copy otp
+login.bound
+rule.pattern.op.
+common.ensure detele
+common.prerelease version tips
+common.new version tips
+common.official website link
+common.official website
+enterprise.phone placeholder
+enterprise.wrong phone
+enterprise.company
+enterprise.comment
+edition.downgrade edition
+edition.downgrade tips
+edition.switch to ce.pending
+edition.switch to ce.success
+edition.retry
+edition.pro recharge
+edition.buy business ce code
+edition.buy ce code
+edition.gen auth code
+edition.apply rejected
+edition.machine id
+edition.applying and waiting
+cert.expired tips
+log.wrong ip format
+log.ip or segment
+login.reset tips community
+login.reset tips
+common.user pwd admin reset
+login.get latest
+common.user pwd forget
+rule.remove rule
+rule.sure remove rule
+rule.column.order
+rule.status
+rule.complex conditions
+rule.column.creator
+rule.white list
+rule.black list
+rule.order.cancel changes
+rule.order.apply changes
+rule.order.pending tip
+rule.disable
+rule.enable
+common.allow list
+common.deny list
+auth.enable
+site.asset.last request
+site.copy path
+site.config polling
+site.edit
+site.generate health check label
+site.health check interval required
+site.health check interval placeholder
+site.health check interval
+site.domain name.placeholder
+site.domain name
+site.weight
+site.primary
+site.backup
+rule.header condition response
+auth.app.config disable confirm
+auth.app.config portal tips
+auth.app.config portal tips link
+rule.auth.username
+rule.auth.password
+auth.source.user title
+common.create
+site.cert.wrong email format
+auth.app.count1
+auth.common login
+auth.user and pwd
+auth.third login
+ipgroup.remove group
+ipgroup.ips column
+ipgroup.enable inner group tips
+ipgroup.more ip column
+ipgroup.over license limit
+ipgroup.total counts
+ipgroup.inner.pro group name
+ipgroup.inner.community group name
+common.count
+cert.renewal success
+cert.edit
+cert.upload cert file
+cert.apply free cert
+cert.input domains
+site.cert.email
+cert.acme apply
+cert.let
+cert.auto renew
+cert.btn.upload cert
+cert.private key
+cert.btn.upload key
+cert.sure to remove
+cert.source type
+cert.source type.acme
+cert.source type.upload
+cert.renew failed
+cert.domain ip
+cert.issuer
+cert.valid before
+cert.will due
+cert.revoked
+cert.related sites
+cert.domain unmatch
+cert.renewal
+cert.total counts
+cert.safeline management
+login.consecutive login failure count reached
+login.lock
+site.mode.proxy config desc
+login.otp code login
+login.reset otp
+cert.default cert
+cert.add new
+event.few seconds
+log.auto refresh checking
+log.auto refresh paused
+log.auto refresh countdown
+log.auto refresh 30 seconds
+log.auto refresh 1 minute
+log.auto refresh show latest
+log.auto refresh updates available
+log.attack.source
+log.attack.payload
+log.attack.defence module
+log.attack.rule name
+log.attack.time
+log.no response
+log.request package
+log.response package
+event.attack count
+log.attack.website
+common.cert is in using
+common.downgrade required
+common.license required
+common.login required
+common.login expired
+common.wechat group
+common.wecom
+dashboard.map china
+dashboard.map denied
+dashboard.map world
+dashboard.pro client desc
+dashboard.pro res status desc
+dashboard.pro refer desc
+dashboard.pro domain desc
+event.hit count
+event.detection event
+event.detection log
+event.detection log.attack ip
+event.visit ip
+event.picker.cancel
+event.picker.clear
+event.picker.today
+log.refresh file list failed
+log.selected file missing
+login.logout tips
+rule.body res tips
+rule.condition.conflict
+rule.error.not cidr
+rule.error.not regexp
+rule.inner.all disable
+rule.inner.all observe
+rule.inner.all balance
+rule.inner.all strict
+rule.inner.batch modify
+rule.inner.title
+rule.inner.description
+rule.inner.advanced
+rule.inner.feature.strict
+rule.inner.feature.emergency
+rule.inner.upgrade
+rule.inner.mode.deny tips
+rule.inner.mode.dryrun tips
+rule.inner.mode.disable tips
+rule.inner.mode.deny
+rule.inner.mode.dryrun
+rule.inner.mode.disable
+rule.inner.mode.use strict
+rule.inner.mode.use balance
+rule.inner.mode.use observe
+rule.inner.mode.use disable
+rule.inner.is strict
+rule.pattern.header name
+rule.pattern.ip group
+rule.pattern.op.match
+rule.pattern.method
+rule.total counts
+rule.state
+rule.attack type
+site.search
+site.add new group
+site.add new group default name
+site.group has site
+site.sure to remove group
+site.collection button
+site.collection config
+site.collection.exclude prefix
+site.mode.defense
+site.mode.dry run
+site.mode.offline
+site.remove asset
+site.remove asset folder tips
+site.remove asset tips
+site.sure to remove
+site.total counts
+site.total
+common.community.mode
+common.pro.mode
+dashboard.denied num
+dashboard.req num
+ipgroup.add new
+license.expiry.warning.title
+license.expiry.warning.content
+license.expiry.warning.urgent
+license.expiry.warning.renew
+license.expired.title
+license.expired.content
+license.expired.renew
+license.expired.downgrade.button
+license.expired.downgrade.confirm
+license.expired.downgrade.failed
+ldap.url
+ldap.filter
+attack.type.0
+attack.type.1
+attack.type.2
+attack.type.3
+attack.type.4
+attack.type.5
+attack.type.6
+attack.type.7
+attack.type.8
+attack.type.9
+attack.type.10
+attack.type.11
+attack.type.12
+attack.type.13
+attack.type.14
+attack.type.15
+attack.type.16
+attack.type.17
+attack.type.18
+attack.type.19
+attack.type.20
+attack.type.21
+attack.type.22
+attack.type.23
+attack.type.24
+attack.type.25
+attack.type.26
+attack.type.27
+attack.type.28
+attack.type.29
+attack.type.30
+attack.type.31
+attack.type.32
+attack.type.33
+attack.type.34
+attack.type.35
+attack.type.36
+attack.type.61
+attack.type.63
+attack.type.64
+attack.type.99999999
+cert.domain name.placeholder
+cert.from self sign
+cert.untrusted
+common.comment
+common.enterprise edition
+common.error.unknown
+common.more products
+common.product detail
+common.retry
+dashboard.denied count
+dashboard.denied ip count
+dashboard.denied.count
+dashboard.exceptions
+dashboard.denied
+dashboard.map request
+dashboard.protection
+dashboard.request.count
+dashboard.requested
+dashboard.source area
+dashboard.today ip
+dashboard.today pv
+dashboard.today summary
+dashboard.today uv
+edition.more info
+edition.unknown group
+edition.group
+edition.expired
+edition.renewal
+edition.switch to ce
+edition.upgrade now
+edition.pro title
+edition.pro.block page
+edition.pro.ip geo
+edition.pro.inner rule
+edition.pro.multi upstreams
+event.action.deny
+event.action.pass
+event.less than a minute
+ipgroup.sync now
+log.ai blocked
+log.attack.hit rule name
+log.ip format error
+log.ai analysis
+log.ai analysing
+login.backto bind
+login.bind otp google url
+login.google
+rule.add pattern
+rule.add rule
+rule.disable success
+rule.edit rule
+rule.enable success
+rule.header condition
+rule.ip location
+rule.pattern.host
+rule.pattern.no ip group option
+rule.pattern.op.cidr
+rule.pattern.op.eq
+rule.pattern.op.has
+rule.pattern.op.in
+rule.pattern.op.prefix
+rule.pattern.op.re
+rule.pattern.uri
+rule.pattern.website
+rule.pattern.ja4
+rule.pattern
+rule.only record
+site.assets count
+site.asset.count
+site.cert.domain
+site.cert.upload file.required
+site.cert.upload file
+site.cert.upload key.required
+site.cert.upload key
+site.cert.use.acme
+site.generate success
+site.mode.defense.verbose
+site.mode.dry run.verbose
+site.mode.offline.verbose
+site.not start with http
+site.not start with https
+site.run mode
+site.sure to change mode
+site.switch mode
+site.today counts
+site.today counts.req
+site.today total req
+site.today total deny
+site.today total
+site.select cert
+site.acme confict with empty
+license.authorization.status.blocked
+license.authorization.status.blocked.desc
+site.change mode
+common.intro products count
+common.user pwd compose rule
+rule.pattern.op.exist
+site.mode.proxy config
+ipgroup.enable inner group tips1
+log.attack.hit rule type
+auth.app.config other
+common.allow
+common.deny
+license.expired.oversea.warning
+rule.edit order
+rule.sure edit order
+rule.order to
+rule.move order
+rule.sure move up
+rule.sure move down
+cas.mapping
+oauth.mapping
+oauth.url
+oauth.scope
+common.double ensure switch tips
+enterprise.company placeholder
+common.edit failed
+rule.order.invalid
+common.save failed
