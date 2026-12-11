@@ -45,7 +45,7 @@ patch_gomod() {
   # append replace directives for the three private modules
   cat >> "$gof" <<EOF
 
-# SAFELOCAL: offline replace of private chaitin.cn/dev/go/* modules.
+// SAFELOCAL: offline replace of the private chaitin.cn/dev/go modules.
 replace chaitin.cn/dev/go/errors => $STUB/errors
 replace chaitin.cn/dev/go/log => $STUB/log
 replace chaitin.cn/dev/go/settings => $STUB/settings
@@ -64,7 +64,7 @@ echo "[build-local] mgt webserver -> /tmp/mgt-safeline"
   sed -i.bak 's#gopkg.in/yaml.v2 v2.4.0#gopkg.in/yaml.v2 v2.2.8#' go.mod
   cat >> go.mod <<EOF
 
-# SAFELOCAL: offline replace of private chaitin.cn/dev/go/* modules.
+// SAFELOCAL: offline replace of the private chaitin.cn/dev/go modules.
 replace chaitin.cn/dev/go/errors => $STUB/errors
 replace chaitin.cn/dev/go/log => $STUB/log
 replace chaitin.cn/dev/go/settings => $STUB/settings
