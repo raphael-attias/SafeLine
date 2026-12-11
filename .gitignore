@@ -14,3 +14,7 @@ __pycache__
 .build-local/strings-audit/
 .build-local/piraph-prod-db.dump
 .build-local/piraph-prod-tokens.env
+*.bak
+.build-local/i18n-keys-*.txt
+.build-local/ui-strings-*.txt
+.build-local/ui-candidates.txt
