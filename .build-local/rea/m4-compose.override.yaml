@@ -1,0 +1,35 @@
+# M4 override — Docker Desktop Mac.
+#  1. tengine: host-mode -> bridge safeline-ce, ports 8080/8443 vers le Mac.
+#  2. mgt: montage /resources/management/certs (genéré côté host) + SUBNET_PREFIX
+#     (sinon le nginx inner autorise 172.22.222/24 au lieu de 172.31.0/24).
+#  3. detect: resources/detector + logs en NAMED VOLUME (chown snserver.sock ok
+#     dans le VM ; un bind-mount gVisor renvoie EINVAL sur Mac).
+services:
+  mgt:
+    environment:
+      - SUBNET_PREFIX=${SUBNET_PREFIX}
+      - NO_AUTH=1
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ${SAFELINE_DIR}/resources/mgt:/app/data
+      - ${SAFELINE_DIR}/logs/nginx:/app/log/nginx
+      - ${SAFELINE_DIR}/resources/sock:/app/sock
+      - /var/run:/app/run
+      - ${SAFELINE_DIR}/resources/management/certs:/resources/management/certs
+  detect:
+    volumes:
+      - detector-resources:/resources/detector
+      - detector-logs:/logs/detector
+      - /etc/localtime:/etc/localtime:ro
+  tengine:
+    network_mode: safeline-ce
+    environment:
+      - MGT_ADDR=172.31.0.4:9002
+      - TCD_MGT_CERT_DIR=/app/sock/grpc
+    ports:
+      - "8080:80"
+      - "8443:443"
+
+volumes:
+  detector-resources:
+  detector-logs:
