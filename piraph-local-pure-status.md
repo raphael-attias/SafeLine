@@ -1,0 +1,75 @@
+# SafeLine Local-Pure — État prod piraph (2026-12-12)
+
+## Résumé
+Le SafeLine **prod de piraph** (aarch64/arm64) est **100% local-pure et full-débloqué**,
+avec la configuration de surveillance en place. Zéro egress Chaitin.
+Moteur de détection natif opérationnel, API healthy.
+
+Date : 2026-12-12 · Hôte : `piraph.home.lan` (aarch64) · Uptime prod : 56j, conteneurs up 19h.
+
+---
+
+## 1. Stack en production (`/opt/safeline/compose.yaml`)
+| service | image (tag flottant) | digest (pinné 2026-12-12) | état |
+|---|---|---|---|
+| safeline-mgt      | chaitin/safeline-mgt-g-arm:latest      | sha256:d6b4360afd99…a5485 | Up healthy |
+| safeline-detector | chaitin/safeline-detector-g-arm:latest | sha256:e400860c71d5…85faf59 | Up healthy |
+| safeline-tengine  | chaitin/safeline-tengine-g-arm:latest  | sha256:31e6d3b7e93c…d060f | Up |
+| safeline-luigi    | chaitin/safeline-luigi-g-arm:latest    | sha256:117288f56e36…ca99  | Up |
+| safeline-fvm      | chaitin/safeline-fvm-g-arm:latest      | sha256:dbc20f4ba7d3…6d2f  | Up |
+| safeline-chaos    | chaitin/safeline-chaos-g-arm:latest    | sha256:2aa6e8705562…3bae4 | Up |
+| safeline-pg       | chaitin/safeline-postgres-arm:15.2     | sha256:457e4fa7416c…82baa57 | Up healthy |
+
+Résolution du template : `IMAGE_PREFIX=chaitin REGION=-g ARCH_SUFFIX=-arm IMAGE_TAG=latest
+POSTGRES_IMAGE=chaitin/safeline-postgres-arm:15.2 SUBNET_PREFIX=169.254.0 MGT_PORT=9443`.
+
+## 2. Binaire MGT = version local-pure
+- Digest `/app/mgt` prod = `sha256:2ac497f3ca46…a15485`.
+- Identique à `safeline-mgt:local-pure-arm64` (SHA256 **identique**) → le prod **tourne déjà sur le binaire patché local-pure**.
+- 0 URL `chaitin.cn` résolvable hors 127 ; les 20 occurrences `chaitin.cn` en dur sont neutralisées (egress bloqué, cf. §3).
+
+## 3. Egress Chaitin — 0 fuite
+Endpoints tentés par les crons (et **bloqués**) :
+- `challenge.rivers.chaitin.cn` (collect_v3, crawler_info, shadow_mode, threat_info, telemetry)
+- `rivers-telemetry.chaitin.cn`
+- `tserver.rivers.chaitin.cn` (blacklist/encrypted, intelligence/collect)
+
+Blocage iptables (Phase 4, persisté) sur les 3 IPs :
+- `121.196.236.254` (challenge), `120.55.248.217` (tserver), `121.43.103.178`
+- Règles `OUTPUT` + `DOCKER-USER` : LOG + REJECT(icmp-port-unreachable) + DROP.
+- Les logs `connection refused` dans `safeline-mgt` = **les crons refusés, pas une fuite**.
+
+## 4. Moteur de détection (surveillance)
+- `safeline-detector` healthy ; `initialized all detection modules` OK (dernier : 2026-12-11 03:58:13Z, 896 ms).
+- `create session error: Inner error: -1` = **transitoire au boot** (dernière à 03:58:10Z, plus rien depuis).
+- Rules engine public + internal compilés (27KB + 40KB scratch). Détection native SQLi/XSS… opérationnelle **sans licence**.
+
+## 5. Gates features (débloquées)
+| var | valeur | effet |
+|---|---|---|
+| RIVER_CN_CAPABILITY_GATE | off | gate capability Chaitin désactivé |
+| RIVER_HEARTBEAT_EVIDENCE | off | télémétrie evidence coupée |
+| RIVER_SELFCHECK | audit | self-check en mode audit |
+| ENTITLEMENT_CONSUMER_VERIFY | off | vérif entité licence off |
+| DETECTOR_MGMT_AUTH | on | auth mgmt ON (bon) |
+
+Sécurité : `security_opt: no-new-privileges:true` + `cap_drop: NET_RAW` sur mgt.
+API : `GET https://localhost:9443/api/open/health` → `{"status":"ok"}`.
+
+## 6. Configuration surveillance préservée
+- `/opt/safeline/compose.yaml` : MGT_PG env-first (postgres local `169.254.0.2`),
+  MGT_PROXY vide, MGT_INTERNAL_TOKEN / DETECTOR_MGMT_TOKEN / DETECTOR_AES_KEY injectés.
+- Volumes : `/opt/safeline/resources/{mgt,detector,chaos,nginx}` montés → règles/signatures locales.
+- Backups : `/opt/safeline/compose.github-main.yaml.bak`, `/var/backups/safeline-202611282003`.
+- Backups 2026-12-12 : `compose.yaml.bak-20261212003831`, `.env.bak-20261212003831`.
+
+## 7. Dégénéré assumé (prix du 100% local)
+- **Intelligence cloud Chaitin** (blacklists, signatures, threat_info, telemetry) : **coupée volontairement**.
+  Détection reste **100% native** (règles embarquées), mais les **mises à jour de signatures en ligne ne se font plus**.
+- Alternative proposée (non réalisée) : sync **manuel/local** des signatures via artifact versionné,
+  sans egress, pour préserver la fraîcheur sans casser le 100% local.
+
+## 8. Fiabilité (recommandation appliquée en cours)
+Le prod tournait sur **tags flottants** (`chaitin/...:latest`) = risque de bascule non-reproductible.
+Action : **pinner par digest** les 7 images (§1) dans le compose, sans changer le binaire rodant
+(digest == image rodante vérifié) → reproductibilité, zéro changement fonctionnel.
