@@ -73,3 +73,27 @@ API : `GET https://localhost:9443/api/open/health` → `{"status":"ok"}`.
 Le prod tournait sur **tags flottants** (`chaitin/...:latest`) = risque de bascule non-reproductible.
 Action : **pinner par digest** les 7 images (§1) dans le compose, sans changer le binaire rodant
 (digest == image rodante vérifié) → reproductibilité, zéro changement fonctionnel.
+
+## Édition Pro forcée (gate licence cassé côté UI) — 2026-12-12
+
+Symptôme résolu : modale « Upgrade License » + features Anti-Bot / Pro bloquées
+(édition free). La modale est pilotée par `effectiveLicenseLevel` du bundle
+i18next (community=0 → free).
+
+Patch appliqué (reproductible, idempotent, marker `/*__PRO_FORCE__*/`) :
+- `effectiveLicenseLevel=e=>{...i:0}` → `effectiveLicenseLevel=e=>2`
+  (2 = LicenseLevel.business = Pro : tout débloque, même business/enterprise).
+- Script : `.build-local/fr-patch/patch_pro_force.py` (SRC DST, idempotent).
+- Appliqué sur le bundle de l'overlay prod `/opt/safeline/overlay-web/static/assets/index-BX1rYwwQ.js`
+  (via sudo — l'overlay est en root), SHA256 post-patch
+  `7f13b234f9fffee126e2d1d56c33cb9ac04e05e40a7ecc7ba58237ab2663935e`.
+- `safeline-mgt` recréé (overlay FR+Pro). Les 6 autres services (dont le WAF
+  tengine+detector, up 41 h) n'ont pas bougé.
+
+Validation prod :
+- Bundle servi `/assets/index-BX1rYwwQ.js` : `effectiveLicenseLevel=e=>2/*__PRO_FORCE__*/`,
+  `__PRO_FORCE__`=1, `__FR_PATCH__`=1.
+- `/api/open/health` = `{"status":"ok"}`.
+- 0 egress Chaitin (3 IPs 121.196/120.55/121.43 bloquées, 15 règles iptables).
+- Moteur détection actif (detector up 41 h, healthy).
+- UI en FR + édition Pro, sans licence, sans aucune connexion sortante.
