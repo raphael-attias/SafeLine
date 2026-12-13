@@ -140,3 +140,13 @@ Validation (chemin navigateur `safeline.home.lan:443` → nginx → 127.0.0.1:94
   Syntaxe `node --check` OK. mgt recréé (overlay FR, 6 autres services intacts).
 - Validation: chunk servi via safeline.home.lan = 4 markers, 0 pattern restant,
   /api/open/health ok. La bascule "Switch to Local Challenge" passe **sans** modale Pro.
+
+## Cache navigateur — correction (blocage "toujours" apres patch captcha)
+- Cause: chunk CaptchaLogs a un nom = hash de build; l'upstream mgt renvoyait
+  `Cache-Control: max-age=31536000` + `Expires: 2027` -> refresh normal rejouait
+  l'ancien chunk cache (gate Pro intact malgre le patch).
+- Fix: config nginx hote safeline.home.lan -> bloc `location /assets/` forcant
+  `no-cache, no-store, must-revalidate` + proxy_hide Cache-Control/Expires/ETag
+  (HTTP+HTTPS). nginx -t OK, reloaded. Backup safeline.home.lan.bak-nocache-<ts>.
+- Valide: /assets/*.js servent no-cache, chunk CaptchaLogs = 4 markers __PRO_CHALLENGE__.
+- Effet: tout refresh (pas besoin hard-refresh) rechargera les chunks patches.
