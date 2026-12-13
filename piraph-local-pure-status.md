@@ -176,3 +176,32 @@ Validation (chemin navigateur `safeline.home.lan:443` → nginx → 127.0.0.1:94
   __PRO_MODAL2__=3. 7 ct stables, health ok, 0 egress Chaitin, UI FR.
 - Suite des modales "Upgrade License": modal2 (Pe) + captcha (SAVE) + LE/Ee (cette fois).
   Plus aucun auto-open (open:!0=0) dans le chunk.
+
+## Message "Upgrade to Commercial Edition" — couche frontend résiduelle — 2026-12-13
+
+### Symptôme résiduel
+Malgré les patches précédents, le message **"Upgrade to Commercial Edition"** apparaît encore dans l'UI.
+
+### Cause
+Le message provient de PLUSIEURS sources dans le frontend :
+1. La clé de traduction `"edition.upgrade to pro title"` n'existe pas en FR dans le bundle chargé
+2. La fonction `licensedLicenseLevel()` peut être appelée depuis d'autres endroits que le reducer
+3. La fonction `isPro()` vérifie la licence via le state Redux, pas seulement le reducer
+4. Des composants ont des vérifications de licence indépendantes
+
+### Patch ajouté (patch_upgrade_complet.py)
+1. **licensedLicenseLevel**: force = 2 (business/pro)
+2. **isPro()**: force = toujours vrai (`return!0`)
+3. **effectiveLicenseLevel**: force = 2
+4. **Messages d'upgrade**: vidés dans les traductions (`""`)
+5. **gates licence**: `if(C(y(p)))` → `if(!0)`, `if(!C(y(p)))` → `if(!1)`
+6. **Traductions FR**: injectées dans le bundle avec clé `"edition.upgrade to pro title": "Pro"`
+
+### Fichiers modifiés
+- `.build-local/fr-patch/patch_upgrade_complet.py` - nouveau script de patch
+- `.build-local/fr-patch/fr.json` - ajout clés traduction manquantes
+
+### Validation attendue
+- Le message "Upgrade to Commercial Edition" disparaît complètement
+- L'UI montre "Pro" partout où il y avait "Upgrade to Commercial Edition"
+- Aucun appel réseau vers chaitin.cn

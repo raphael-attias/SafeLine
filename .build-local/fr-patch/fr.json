@@ -551,5 +551,8 @@
   "attack.type.61": "Attaque type 61",
   "attack.type.63": "Attaque type 63",
   "attack.type.64": "Attaque type 64",
-  "attack.type.99999999": "Attaque type 99999999"
+  "attack.type.99999999": "Attaque type 99999999",
+  "edition.upgrade to pro title": "Pro",
+  "edition.upgrade to business title": "Business",
+  "edition.upgrade now": ""
 }
