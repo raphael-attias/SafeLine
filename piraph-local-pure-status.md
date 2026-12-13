@@ -126,3 +126,17 @@ Validation (chemin navigateur `safeline.home.lan:443` → nginx → 127.0.0.1:94
 - main servi : `state:"valid",...,effective_edition:2}` + tous markers présents.
 - chunk EditionsConfirm servi : `__PRO_MODAL__` présent.
 - detector up (healthy), tengine up, 0 egress Chaitin.
+
+## Anti-Bot / Captcha "Switch to Local Challenge" — gate Pro débloqué
+- Symptôme: modale "Captcha Configuration" exigeait **Local Challenge + version Pro**;
+  au SAVE, le handler `if(C(y(p)))` (C/y = fct licence du main) → si non-Pro ouvre la
+  modale "Upgrade License" via `w({sourceFrom:"change_challenge_to_local"})` (EditionsConfirm).
+- Patch: `.build-local/fr-patch/patch_captcha.py` (idempotent, marker `__PRO_CHALLENGE__`)
+  sur le chunk `assets/CaptchaLogs-DMHBIIYv.js` de l'overlay:
+  - `if(C(y(p)))` → `if(!0)` (1 occ, onOk: bascule local jamais bloquée)
+  - `if(!C(y(p)))` → `if(!1)` (3 occ, guards: jamais bloquer les changements)
+- Appliqué sur piraph `/opt/safeline/overlay-web/static/assets/CaptchaLogs-DMHBIIYv.js`
+  (fichiers root → exec via sudo; backup /tmp/CaptchaLogs-*.bak-<ts>).
+  Syntaxe `node --check` OK. mgt recréé (overlay FR, 6 autres services intacts).
+- Validation: chunk servi via safeline.home.lan = 4 markers, 0 pattern restant,
+  /api/open/health ok. La bascule "Switch to Local Challenge" passe **sans** modale Pro.
