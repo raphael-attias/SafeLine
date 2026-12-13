@@ -163,3 +163,16 @@ Validation (chemin navigateur `safeline.home.lan:443` → nginx → 127.0.0.1:94
   - A=u.useMemo(...show-upgrade...) -> A=!1  (jamais upgrade/timeout requis)
 - 3 forces + node --check OK + mgt recree. Valide: open:!!o.open=0, 3 markers,
   j=!0, A=!1. Stack 100% stable (7 ct, health ok, 0 egress Chaitin, UI FR).
+
+## Modale Upgrade Lite/Pro (Ee) — coupe finale (gate Le + open auto Oe)
+- La capture "Lite / Pro / ACTIVATE / 7-DAY TRIAL" = composant Ee, rendu par Le via
+  gate `([x.None,x.Expired].includes(j)||o||s)&&!t` (j=a.state, "valid" != enum -> passe).
+- Et Oe() (export E, bouton header "Upgrade License", sourceFrom home/header) construit
+  a={open:!0} -> ecrasait le open:!1 de Pe (spread apres).
+- patch_edmodal3.py (idempotent, marker __PRO_LE__) sur EditionsConfirm-Dm7vBJ7n.js:
+  - gate Le -> Ee : ...&&!t&&  ->  !1&&   (jamais rendu Ee)
+  - Oe : open:!0 -> open:!1      (header ne l'ouvre plus)
+- 2 forces + node --check OK + mgt recree. Valide servi: __PRO_LE__=2, open:!0=0,
+  __PRO_MODAL2__=3. 7 ct stables, health ok, 0 egress Chaitin, UI FR.
+- Suite des modales "Upgrade License": modal2 (Pe) + captcha (SAVE) + LE/Ee (cette fois).
+  Plus aucun auto-open (open:!0=0) dans le chunk.
