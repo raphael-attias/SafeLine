@@ -150,3 +150,16 @@ Validation (chemin navigateur `safeline.home.lan:443` → nginx → 127.0.0.1:94
   (HTTP+HTTPS). nginx -t OK, reloaded. Backup safeline.home.lan.bak-nocache-<ts>.
 - Valide: /assets/*.js servent no-cache, chunk CaptchaLogs = 4 markers __PRO_CHALLENGE__.
 - Effet: tout refresh (pas besoin hard-refresh) rechargera les chunks patches.
+
+## Modale "Upgrade License" — coupe DEFINITIVE (composant global)
+- Le patch captcha (patch_captcha.py) ne couvrait que le bouton SAVE. La modale
+  s'ouvrait aussi par l'auto-open global via le composant Oe (export E d'EditionsConfirm),
+  force open:!0 -> Pe, avec j/A comparant a x.Approved/timeout que le reducer (state:"valid")
+  ne satisfaisait pas -> upgrade re-affiche.
+- Fix patch_edmodal.py (idempotent, marker __PRO_MODAL2__) sur chunk
+  EditionsConfirm-Dm7vBJ7n.js:
+  - open:!!o.open -> open:!1  (modale JAMAIS visible, quel que soit le caller)
+  - j=u.useMemo(...is-pro...) -> j=!0  (toujours reconnu Pro)
+  - A=u.useMemo(...show-upgrade...) -> A=!1  (jamais upgrade/timeout requis)
+- 3 forces + node --check OK + mgt recree. Valide: open:!!o.open=0, 3 markers,
+  j=!0, A=!1. Stack 100% stable (7 ct, health ok, 0 egress Chaitin, UI FR).
