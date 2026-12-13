@@ -97,3 +97,32 @@ Validation prod :
 - 0 egress Chaitin (3 IPs 121.196/120.55/121.43 bloquées, 15 règles iptables).
 - Moteur détection actif (detector up 41 h, healthy).
 - UI en FR + édition Pro, sans licence, sans aucune connexion sortante.
+
+## Édition Pro « 100% débloqué » — 2e passe (vrai gate) — 2026-12-13
+
+Le 1er patch (effectiveLicenseLevel=2) ne suffisait PAS : la modale « Upgrade License »
+était pilotée par **licensedLicenseLevel** (≠ effectiveLicenseLevel) + le reducer
+`mergeLicensePollingStatus` qui réécrit `state`/`version_level`/`prompt_type` à chaque
+polling avec la valeur backend (= expired/0, car serveur de licence Chaitin injoignable).
+
+Fix complet (reproductible : `.build-local/fr-patch/patch_pro_full.py`, idempotent) :
+1. **reducer** `mergeLicensePollingStatus` return forcé à
+   `{state:"valid", version_level=2, licensed_version_level=2, effective_version_level=2,
+   edition=2, licensed_edition=2, effective_edition=2, prompt_type:"none",
+   license_expiry_phase:"none", expired_at=void 0, days_until_expiry:0}`
+   (marker `__PRO_REDUCE__`).
+2. **`licensedLicenseLevel=e=>2`** (marker `__PRO_LIC__`) — force niveau business/pro partout.
+3. **chunk `EditionsConfirm-Dm7vBJ7n.js`** : auto-ouverture de la modale coupée
+   `h((a===z.community||c.state===x.Rejected)&&f)` → `h(!1)` (marker `__PRO_MODAL__`).
+
+Fichiers patchés (overlay read-only, image locale, 0 pull Chaitin) :
+- `/opt/safeline/overlay-web/static/assets/index-BX1rYwwQ.js`
+  (markers : `__PRO_REDUCE__`, `__PRO_LIC__`, `__PRO_FORCE__`, `__FR_PATCH__`)
+- `/opt/safeline/overlay-web/static/assets/EditionsConfirm-Dm7vBJ7n.js` (`__PRO_MODAL__`)
+- syntaxe validée par `node --check` (ESM) sur les 2 fichiers.
+- mgt recréé (`up -d --force-recreate mgt`), 6 autres services intacts.
+
+Validation (chemin navigateur `safeline.home.lan:443` → nginx → 127.0.0.1:9443 → mgt) :
+- main servi : `state:"valid",...,effective_edition:2}` + tous markers présents.
+- chunk EditionsConfirm servi : `__PRO_MODAL__` présent.
+- detector up (healthy), tengine up, 0 egress Chaitin.
